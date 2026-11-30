@@ -1,5 +1,5 @@
 from fastmcp import FastMCP
-from sprocket_mcp.configurator import Configurator
+from sprocket_mcp.services.configurator import Configurator
 
 mcp = FastMCP("Sprocket MCP")
 
