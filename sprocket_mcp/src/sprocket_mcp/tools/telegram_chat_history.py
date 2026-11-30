@@ -13,12 +13,11 @@ class TelegramChatHistory:
         self, 
         bot_id: str, 
         chat_id: int, 
-        date: date, 
         offset_from: int = -10, 
         offset_to: int = -1
     ) -> list[dict[str, Any]]:
-        history = self.redis_client.lrange(
-            f"{self.CACHE_PREFIX}-{bot_id}-{chat_id}-{date}", 
+        history = self.redis_client.zrange(
+            f"{self.CACHE_PREFIX}-{bot_id}-{chat_id}", 
             offset_from,
             offset_to
         )
@@ -26,7 +25,6 @@ class TelegramChatHistory:
         return [json.loads(h) for h in history]
 
     def store(self, bot_id: str, chat_id: int, messages: list[dict[str, Any]]) -> int:
-        return self.redis_client.rpush(
-            f"{self.CACHE_PREFIX}-{bot_id}-{chat_id}-{date.today()}", 
-            *[json.dumps(m) for m in messages]
-        )
+        members = {json.dumps(m): m["message_id"] for m in messages}
+        
+        return self.redis_client.zadd(f"{self.CACHE_PREFIX}-{bot_id}-{chat_id}", members)
