@@ -8,7 +8,7 @@ from ..helpers.path_helper import PathHelper
 
 class ExcelIo:
     def get_sheet_names(self, path_or_url: str) -> list[str]:
-        excel_file = pd.ExcelFile(self.__normalize_path(path_or_url))
+        excel_file = pd.ExcelFile(PathHelper.normalize_path(path_or_url))
         return excel_file.sheet_names
 
     def read_excel(
